@@ -1,0 +1,196 @@
+/**
+ * Dual-Mode Print Stylesheet:
+ * - Default (and body.print-ats): Strict single-column monochrome ATS-compliant resume.
+ * - body.print-executive: Preserves Executive Navy & Gold visual branding without UI controls.
+ */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0.45in 0.5in;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 10.2pt !important;
+    line-height: 1.42 !important;
+  }
+
+  .no-print,
+  .utility-bar,
+  .modal-backdrop,
+  .toast,
+  .cv-footer {
+    display: none !important;
+  }
+
+  .page-shell {
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .cv-sheet {
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+  }
+
+  /* Always expand all collapsed roles and remove dimming for complete ATS text output */
+  .timeline-card {
+    opacity: 1 !important;
+  }
+
+  .timeline-card.is-collapsed .role-details {
+    display: block !important;
+  }
+
+  .competency-tag.is-dimmed {
+    opacity: 1 !important;
+  }
+
+  .cv-body {
+    padding: 14pt 0 0 !important;
+  }
+
+  .cv-section + .cv-section {
+    margin-top: 13pt !important;
+    padding-top: 10pt !important;
+    border-top: 1px solid #d0d7de !important;
+  }
+
+  .section-title {
+    font-size: 12pt !important;
+    margin-bottom: 7pt !important;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .timeline-list {
+    padding-left: 0 !important;
+    gap: 10pt !important;
+  }
+
+  .timeline-list::before,
+  .timeline-marker,
+  .badge-provisional {
+    display: none !important;
+  }
+
+  .timeline-card {
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .role-bullets {
+    margin-top: 4pt !important;
+  }
+
+  .role-bullets li {
+    margin-bottom: 2.5pt !important;
+  }
+
+  .two-col-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12pt !important;
+  }
+
+  .credential-card,
+  .lang-row {
+    padding: 4pt 0 !important;
+    border: none !important;
+    background: transparent !important;
+    break-inside: avoid;
+  }
+
+  /* Strict ATS Monochrome Default (applies to Ctrl+P and print-ats) */
+  body:not(.print-executive) .cv-hero {
+    background: #ffffff !important;
+    color: #111111 !important;
+    padding: 0 0 10pt !important;
+    border-bottom: 1.5pt solid #111111 !important;
+  }
+
+  body:not(.print-executive) .hero-name {
+    color: #111111 !important;
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 18pt !important;
+  }
+
+  body:not(.print-executive) .hero-headline {
+    color: #222222 !important;
+    font-size: 10.8pt !important;
+    margin: 3pt 0 6pt !important;
+  }
+
+  body:not(.print-executive) .contact-item,
+  body:not(.print-executive) .contact-item a {
+    color: #222222 !important;
+    font-size: 9.5pt !important;
+  }
+
+  body:not(.print-executive) .contact-item svg,
+  body:not(.print-executive) .section-title::before,
+  body:not(.print-executive) .hero-avatar-slot {
+    display: none !important;
+  }
+
+  body:not(.print-executive) .section-title {
+    font-family: Arial, Helvetica, sans-serif !important;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #111111 !important;
+    border-bottom: 0.75pt solid #888888;
+    padding-bottom: 2pt;
+  }
+
+  body:not(.print-executive) .role-title,
+  body:not(.print-executive) .role-dates,
+  body:not(.print-executive) .credential-name,
+  body:not(.print-executive) .lang-name {
+    color: #111111 !important;
+  }
+
+  body:not(.print-executive) .role-tenure,
+  body:not(.print-executive) .credential-badge,
+  body:not(.print-executive) .competency-tag,
+  body:not(.print-executive) .skill-chip {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    color: #222222 !important;
+    font-weight: 500 !important;
+  }
+
+  body:not(.print-executive) .competency-grid,
+  body:not(.print-executive) .skill-chip-list {
+    gap: 2pt 10pt !important;
+  }
+
+  body:not(.print-executive) .competency-tag::after,
+  body:not(.print-executive) .skill-chip::after {
+    content: " ·";
+    color: #666666;
+  }
+
+  body:not(.print-executive) .competency-tag:last-child::after,
+  body:not(.print-executive) .skill-chip:last-child::after {
+    content: "";
+  }
+
+  /* Executive Visual Print Mode preserves Navy & Gold Hero */
+  body.print-executive .cv-hero {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    padding: 20pt 22pt 16pt !important;
+  }
+
+  body.print-executive .cv-body {
+    padding: 16pt 22pt !important;
+  }
+}

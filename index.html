@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ahmed Mohamed Hussein Ali — Senior Accountant | Executive CV</title>
+  <meta name="description" content="Executive Curriculum Vitae of Ahmed Mohamed Hussein Ali — Senior Accountant specializing in Financial Reporting, External Audit (Deloitte), and Regulatory Compliance (GAFI). R.A.A. #27682 & CMA Part 1.">
+  <meta name="theme-color" content="#0F2537">
+
+  <!-- Optional online typography with graceful system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/main.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/print.css">
+</head>
+<body>
+  <!-- Sticky Visitor Toolbar (Hidden in Print/ATS Output) -->
+  <nav class="utility-bar no-print" aria-label="CV Controls">
+    <div class="utility-inner">
+      <div class="utility-brand">
+        <span class="utility-dot" aria-hidden="true"></span>
+        <span>Ahmed Mohamed Hussein Ali &middot; CV</span>
+      </div>
+      <div class="utility-actions">
+        <button type="button" id="btn-theme" class="tool-btn" aria-pressed="false" title="Toggle light or dark theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          <span class="btn-label">Dark Mode</span>
+        </button>
+
+        <button type="button" id="btn-photo" class="tool-btn" aria-pressed="false" title="Toggle optional header photo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>
+          <span class="btn-label">Show Photo</span>
+        </button>
+
+        <button type="button" id="btn-density" class="tool-btn" aria-pressed="false" title="Collapse or expand all role details">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+          <span class="btn-label">Compact View</span>
+        </button>
+
+        <button type="button" id="btn-contact-card" class="tool-btn" title="Open smart contact card with QR code and vCard download">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zm4 4h3v3h-3zm-4 3h3"/></svg>
+          <span class="btn-label">Contact &amp; QR</span>
+        </button>
+
+        <div class="print-dropdown" id="print-dropdown">
+          <button type="button" id="btn-print-menu" class="tool-btn tool-btn-primary" aria-expanded="false" aria-controls="print-menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            <span class="btn-label">Export PDF</span>
+          </button>
+          <div id="print-menu" class="print-menu" role="menu" hidden>
+            <button type="button" id="btn-print-ats" class="print-menu-item" role="menuitem">
+              <span class="print-menu-title">ATS-Compliant PDF (Recommended)</span>
+              <span class="print-menu-desc">Clean monochrome single-column format optimized for automated ATS screening.</span>
+            </button>
+            <button type="button" id="btn-print-exec" class="print-menu-item" role="menuitem">
+              <span class="print-menu-title">Executive Visual PDF</span>
+              <span class="print-menu-desc">Preserves Navy &amp; Gold visual header for direct recruiter sharing.</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Curriculum Vitae Sheet -->
+  <main class="page-shell">
+    <article class="cv-sheet" id="cv-document">
+      <header class="cv-hero" id="cv-hero"></header>
+
+      <div class="cv-body">
+        <section class="cv-section" id="cv-summary" aria-label="Executive Summary"></section>
+        <section class="cv-section" id="cv-competencies" aria-label="Core Competencies"></section>
+        <section class="cv-section" id="cv-experience" aria-label="Professional Experience"></section>
+        <section class="cv-section" id="cv-training" aria-label="Professional Training"></section>
+        <section class="cv-section" id="cv-credentials" aria-label="Certifications and Education"></section>
+        <section class="cv-section" id="cv-skills" aria-label="Technical Skills and Languages"></section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="cv-footer no-print">
+    <span>Prepared to International Executive &amp; ATS Resume Standards</span>
+    <span id="footer-updated"></span>
+  </footer>
+
+  <!-- Smart Contact Modal (vCard + Live SVG QR Code) -->
+  <div id="contact-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-contact-name" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="modal-contact-name" class="modal-title">Ahmed Mohamed Hussein Ali</h2>
+          <p id="modal-contact-role" class="modal-subtitle"></p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close contact dialog">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="qr-panel">
+          <div class="qr-tabs" role="tablist" aria-label="QR Code Mode">
+            <button type="button" class="qr-tab-btn is-active" role="tab" data-qr-tab="url" aria-selected="true">CV Link</button>
+            <button type="button" class="qr-tab-btn" role="tab" data-qr-tab="vcard" aria-selected="false">Contact QR</button>
+          </div>
+          <div id="qr-render-target" class="qr-box"></div>
+          <div id="qr-target-url" class="qr-target-pill"></div>
+          <p id="qr-caption" class="qr-caption"></p>
+        </div>
+
+        <div class="contact-details-panel">
+          <div class="contact-detail-row">
+            <div>
+              <span class="contact-detail-label">Mobile / WhatsApp</span>
+              <span id="modal-phone-val" class="contact-detail-value"></span>
+            </div>
+            <button type="button" id="btn-modal-copy-phone" class="btn-mini">Copy</button>
+          </div>
+
+          <div class="contact-detail-row">
+            <div>
+              <span class="contact-detail-label">Email</span>
+              <span id="modal-email-val" class="contact-detail-value"></span>
+            </div>
+            <button type="button" id="btn-modal-copy-email" class="btn-mini">Copy</button>
+          </div>
+
+          <div class="contact-detail-row">
+            <div>
+              <span class="contact-detail-label">LinkedIn</span>
+              <a id="modal-linkedin-val" class="contact-detail-value" href="#" target="_blank" rel="noopener noreferrer"></a>
+            </div>
+          </div>
+
+          <button type="button" id="btn-download-vcard" class="tool-btn tool-btn-primary btn-vcard-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            <span>Download vCard (.vcf)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast no-print" role="status" aria-live="polite"></div>
+
+  <!-- Scripts (ordered intentionally; compatible with both HTTP and file://) -->
+  <script defer src="./data/cv-data.js"></script>
+  <script defer src="./js/utils.js"></script>
+  <script defer src="./js/qrcode.js"></script>
+  <script defer src="./js/vcard.js"></script>
+  <script defer src="./js/renderer.js"></script>
+  <script defer src="./js/app.js"></script>
+</body>
+</html>
